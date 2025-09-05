@@ -1,0 +1,34 @@
+name: DumprX Actions
+
+on:
+  workflow_dispatch:
+    inputs:
+      URL:
+        description: "Download URL of your OEM's firmware package"
+        required: true
+        type: string
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: /home/runner
+
+    steps:
+
+      - name: Fetch repository 🦴🐶
+        run: git clone --depth=1 --branch main --single-branch https://github.com/DumprX/DumprX.git DumprX
+
+      - name: Setup Environment 🔧⚙️
+        run: |
+          cd DumprX
+          bash setup.sh
+          cd -
+
+      - name: Run DumprX 🚀💣
+        run: |
+          cd DumprX
+          bash dumper.sh "${{ inputs.URL }}"
+          cd -
