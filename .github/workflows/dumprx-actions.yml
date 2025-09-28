@@ -18,6 +18,9 @@ jobs:
 
     steps:
 
+      - name: Cleanup Runner Disk Space 🧹
+        uses: rokibhasansagar/slimhub_actions@main
+
       - name: Fetch repository 🦴🐶
         run: git clone --depth=1 --branch main --single-branch https://github.com/DumprX/DumprX.git DumprX
 
